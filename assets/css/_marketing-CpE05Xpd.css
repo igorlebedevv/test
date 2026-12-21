@@ -1,0 +1,46 @@
+
+
+@keyframes _ellipsis_lm3uw_1 { 
+  0% { clip-path: inset(0px 66.667% 0px 0px); }
+  100% { clip-path: inset(0px -33.333% 0px 0px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ._dots_lm3uw_11 { animation: 1.2s steps(3) 0s 2 normal none running _ellipsis_lm3uw_1; }
+}
+
+@keyframes _hero-rise_oxww1_1 { 
+  0% { filter: blur(10px); opacity: 0; transform: translateY(20%); }
+}
+
+@keyframes _hero-blur-in_oxww1_1 { 
+  0% { filter: blur(10px); opacity: 0; }
+}
+
+@keyframes _hero-fade-in_oxww1_1 { 
+  0% { opacity: 0; }
+}
+
+._rise_oxww1_22 { animation: 0.8s ease 0s 1 normal both running _hero-rise_oxww1_1; }
+
+._blurIn_oxww1_26 { animation: 0.8s ease 0.8s 1 normal both running _hero-blur-in_oxww1_1; }
+
+._fadeIn_oxww1_30 { animation: 1s ease 0.2s 1 normal both running _hero-fade-in_oxww1_1; }
+
+@media (prefers-reduced-motion: reduce) {
+  ._rise_oxww1_22, ._blurIn_oxww1_26, ._fadeIn_oxww1_30 { animation: auto ease 0s 1 normal none running none; }
+}
+
+@property --quote-progress { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@property --quote-blur { syntax: "<length>"; inherits: true; initial-value: 0; }
+
+@property --quote-reveal { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+._quote_133as_19 { --quote-blur: 6px; --quote-window: 3; --quote-span: calc(var(--quote-total) + var(--quote-window) - 1); }
+
+._word_133as_25 { --quote-reveal: clamp(0, calc((var(--quote-progress) * var(--quote-span) - var(--quote-index)) / var(--quote-window)), 1); color: color-mix(in oklab, var(--color-primary-foreground) calc(var(--quote-reveal) * 100%), var(--color-disabled)); filter: blur(calc((1 - var(--quote-reveal)) * var(--quote-blur))); }
+
+@media (prefers-reduced-motion: reduce) {
+  ._word_133as_25 { filter: none; }
+}

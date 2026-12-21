@@ -1,0 +1,23 @@
+
+
+.ld-orbit { width: var(--ld-size, 20px); height: var(--ld-size, 20px); }
+
+.ld-orbit { --ld-orbit-stroke: calc(var(--ld-size, 20px) * 0.0625); position: relative; }
+
+.ld-orbit-track { position: absolute; inset: 8%; border-radius: 9999px; background: conic-gradient(from 180deg, transparent 0deg, currentcolor 180deg, transparent 180deg); mask: radial-gradient(farthest-side, transparent calc(100% - var(--ld-orbit-stroke)), #000 0); }
+
+.ld-orbit-dot { position: absolute; top: 50%; left: 50%; width: 25%; height: 25%; background: currentcolor; border-radius: 9999px; transform: translate(-50%, -50%); }
+
+.ld-orbit-spin { transform-origin: center center; animation-duration: ; animation-timing-function: ; animation-delay: ; animation-iteration-count: ; animation-direction: ; animation-fill-mode: ; animation-name: ; animation-timeline: ; animation-range-start: ; animation-range-end: ; animation-play-state: var(--ld-play-state, running); }
+
+.ld-orbit-spin-ease-in-out { animation-timing-function: ease-in-out; }
+
+.ld-orbit-spin-stacked { animation-name: ld-orbit-rotate, ld-orbit-rotate; animation-timing-function: linear, ease-in-out; animation-composition: add; }
+
+@keyframes ld-orbit-rotate { 
+  100% { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-orbit, .ld-orbit * { animation: auto ease 0s 1 normal none running none; }
+}
